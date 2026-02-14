@@ -110,4 +110,13 @@ public class ProjectService {
         studentsInfo.add(newStudent);
     }
 
+    public void addStudentContent(StudentContent studentContent){
+        var student = new StudentContent(
+                studentContent.getFio(),
+                studentContent.getDateOfBirth(),
+                studentContent.getYears(),
+                studentContent.getWork()
+        );
+        studentsInfo.add(student);
+    }
 }

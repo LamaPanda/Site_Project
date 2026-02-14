@@ -86,4 +86,14 @@ public class ShowController {
         return String.format("redirect:/student-by-id/%s",id);
     }
 
+    @GetMapping("/add-student")
+    public String getAddStudentPage(){
+        return "add-student";
+    }
+
+    @PostMapping("/add-student")
+    public String addStudentContent(StudentContent student){
+        service.addStudentContent(student);
+        return "redirect:/students-group";
+    }
 }
