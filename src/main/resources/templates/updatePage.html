@@ -158,32 +158,40 @@
 <div class="container">
     <h1>Обновление параметров ЛР№2</h1>
 
-    <form id="updateForm">
+    <div class="current-values">
+        <h3>Текущие значения:</h3>
+        <p th:text="${author}"><strong>Автор:</strong></p>
+        <p th:text="${group}"><strong>Группа:</strong></p>
+        <p th:text="${university}"><strong>Университет:</strong></p>
+        <p th:text="${description}"><strong>Описание:</strong></p>
+    </div>
+
+    <form action="/form-update" method="POST">
         <div class="form-group">
             <label for="author">Автор</label>
-            <input type="text" id="author" name="author" placeholder="Введите имя автора">
-            <div class="char-counter"><span id="author-count">19</span>/100</div>
+            <input type="text" id="author" name="author" th:value="${author}" placeholder="Введите имя автора">
+            <div class="char-counter"><span id="author-count">3</span>/100</div>
         </div>
 
         <div class="form-group">
             <label for="group">Группа</label>
-            <input type="text" id="group" name="group" placeholder="Введите группу">
-            <div class="char-counter"><span id="group-count">12</span>/50</div>
+            <input type="text" id="group" name="group" th:value="${group}" placeholder="Введите группу">
+            <div class="char-counter"><span id="group-count">3</span>/50</div>
         </div>
 
         <div class="form-group">
             <label for="university">Университет</label>
-            <input type="text" id="university" name="university" placeholder="Введите университет">
-            <div class="char-counter"><span id="university-count">18</span>/100</div>
+            <input type="text" id="university" name="university" th:value="${university}" placeholder="Введите университет">
+            <div class="char-counter"><span id="university-count">3</span>/100</div>
         </div>
 
         <div class="form-group">
             <label for="description">Описание</label>
-            <textarea id="description" name="description" placeholder="Введите описание проекта"></textarea>
-            <div class="char-counter"><span id="description-count">57</span>/500</div>
+            <textarea id="description" name="description" placeholder="Введите описание проекта" th:text="${description}"></textarea>
+            <div class="char-counter"><span id="description-count">3</span>/500</div>
         </div>
 
-        <button type="submit">Обновить параметры</button>
+        <button type="submit" >Обновить параметры</button>
     </form>
 
     <div class="success-message" id="successMessage">
@@ -191,28 +199,23 @@
     </div>
 </div>
 
-<script th:inline="javascript">
-    function updateUser() {
-        const userData = {
-            author: document.getElementById('author').value,
-            group: document.getElementById('group').value,
-            university: document.getElementById('university').value,
-            description: document.getElementById('description').value
-        };
+<script>
+    // Обновление счетчиков символов
+    document.getElementById('author').addEventListener('input', function() {
+        document.getElementById('author-count').textContent = this.value.length;
+    });
 
-        fetch('/updated' ,  {
-            method: 'POST',
-            headers: {
-                'Content-Type': 'application/json'
-            },
-            body: JSON.stringify(userData)
-        })
-        .then(response => response.json())
-        .then(data => {
-            console.log('User updated:', data);
-            window.location.href = '/';
-        });
-    }
+    document.getElementById('group').addEventListener('input', function() {
+        document.getElementById('group-count').textContent = this.value.length;
+    });
+
+    document.getElementById('university').addEventListener('input', function() {
+        document.getElementById('university-count').textContent = this.value.length;
+    });
+
+    document.getElementById('description').addEventListener('input', function() {
+        document.getElementById('description-count').textContent = this.value.length;
+    });
 </script>
 </body>
 </html>
