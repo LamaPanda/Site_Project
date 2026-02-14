@@ -26,5 +26,14 @@ public class ShowController {
         return "hw";
     }
 
+    @GetMapping("/updated")
+    public String getUpdatedPage(Model model){
+        model.addAttribute("author", service.getContent().getAuthor());
+        model.addAttribute("group", service.getContent().getGroup());
+        model.addAttribute("university", service.getContent().getUniversity());
+        model.addAttribute("description", service.getContent().getDescription());
+        return "updatePage";
+    }
+
 
 }

@@ -1,20 +1,20 @@
 package com.example.Site_Project.service;
 
 import com.example.Site_Project.model.PageContent;
-import jakarta.annotation.PostConstruct;
-import jakarta.annotation.PreDestroy;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 @Service
 public class ProjectService {
-    private PageContent content = new PageContent("Zinkin A. A.", "21-POz", "NGTU", "Dopustim");
+    private final PageContent content = new PageContent("Zinkin A. A.", "21-POz", "NGTU", "Dopustim");
 
     public PageContent getContent() {
         return content;
     }
 
-    public void updateContent(PageContent newContent){
-        content = newContent;
+    public void updateContent(PageContent newContent) {
+        content.setAuthor(newContent.getAuthor());
+        content.setGroup(newContent.getGroup());
+        content.setUniversity(newContent.getUniversity());
+        content.setDescription(newContent.getDescription());
     }
 }
