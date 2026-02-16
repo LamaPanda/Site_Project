@@ -1,7 +1,6 @@
 package com.example.Site_Project.model;
 
 import java.time.LocalDate;
-import java.util.Date;
 
 public class StudentContent {
 
@@ -10,7 +9,7 @@ public class StudentContent {
     private Long id;
     private String fio;
     private LocalDate dateOfBirth;
-    private Integer years;
+    private Integer age;
     private String work;
 
     public StudentContent() {
@@ -20,7 +19,7 @@ public class StudentContent {
         this.id = ++NEXT_ID;
         this.fio = fio;
         this.dateOfBirth = dateOfBirth;
-        this.years = years;
+        this.age = years;
         this.work = work;
     }
 
@@ -48,12 +47,12 @@ public class StudentContent {
         this.dateOfBirth = dateOfBirth;
     }
 
-    public Integer getYears() {
-        return years;
+    public Integer getAge() {
+        return age;
     }
 
-    public void setYears(Integer years) {
-        this.years = years;
+    public void setAge(Integer age) {
+        this.age = age;
     }
 
     public String getWork() {

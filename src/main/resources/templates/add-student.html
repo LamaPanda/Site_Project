@@ -491,13 +491,13 @@
 
         <!-- Поле Возраст (автоматически) -->
         <div class="form-group">
-            <label for="years">
+            <label for="age">
                 Возраст
                 <span class="tooltip">❓
                     <span class="tooltiptext">Рассчитывается автоматически на основе даты рождения</span>
                 </span>
             </label>
-            <input type="text" id="years" name="years"
+            <input type="text" id="age" name="age"
                    placeholder="Будет рассчитан автоматически"
                    readonly
                    style="background-color: #f8f9fa; cursor: not-allowed;">
@@ -614,7 +614,7 @@
             }
 
             // Обновляем поле возраста
-            document.getElementById('years').value = age;
+            document.getElementById('age').value = age;
             return true;
         }
     }
@@ -673,7 +673,7 @@
             document.getElementById('fio').value = '';
             document.getElementById('dateOfBirth').value = '';
             document.getElementById('work').value = '';
-            document.getElementById('years').value = '';
+            document.getElementById('age').value = '';
 
             // Сброс классов и сообщений
             document.querySelectorAll('input, textarea').forEach(input => {

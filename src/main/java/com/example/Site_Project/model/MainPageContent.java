@@ -1,15 +1,15 @@
 package com.example.Site_Project.model;
 
-public class PageContent {
+public class MainPageContent {
     private String author;
     private String group;
     private String university;
     private String description;
 
-    public PageContent() {
+    public MainPageContent() {
     }
 
-    public PageContent(String author, String group, String university, String description) {
+    public MainPageContent(String author, String group, String university, String description) {
         this.author = author;
         this.group = group;
         this.university = university;
