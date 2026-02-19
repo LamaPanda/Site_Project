@@ -1,6 +1,6 @@
 package com.example.Site_Project.controller;
 
-import com.example.Site_Project.model.PageContent;
+import com.example.Site_Project.model.MainPageContent;
 import com.example.Site_Project.service.ProjectService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -17,7 +17,7 @@ public class EditController {
     }
 
     @PostMapping(path = "/update")
-    public boolean updateContent(@RequestBody PageContent content) {
+    public boolean updateContent(@RequestBody MainPageContent content) {
         service.updateMainContent(content);
         return true;
     }

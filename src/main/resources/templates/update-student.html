@@ -420,7 +420,7 @@
         </div>
         <div class="value-row">
             <div class="value-label">Возраст:</div>
-            <div class="value-text" th:text="${student.years}">23 года</div>
+            <div class="value-text" th:text="${student.age}">23 года</div>
         </div>
         <div class="value-row">
             <div class="value-label">Место работы/учебы:</div>
@@ -458,8 +458,8 @@
 
         <!-- Поле Возраст (может быть вычисляемым) -->
         <div class="form-group">
-            <label for="years">Возраст</label>
-            <input type="text" id="years" name="years" th:value="${student.years}"
+            <label for="age">Возраст</label>
+            <input type="text" id="age" name="age" th:value="${student.age}"
                    placeholder="Будет вычислено автоматически"
                    readonly
                    style="background-color: #f8f9fa; cursor: not-allowed;">
@@ -581,7 +581,7 @@
             }
 
             // Обновляем поле возраста
-            document.getElementById('years').value = age;
+            document.getElementById('age').value = age;
         }
     }
 

@@ -1,0 +1,27 @@
+spring:
+  application:
+    name: Site_Project
+server:
+  port: 8080
+
+initializer:
+  main-page-props:
+    author: "Zinkin A.A."
+    group: "21-Poz"
+    university: "NGTU"
+    description: "Проект для отображения списка группы учащихся в текущей группе"
+  student-group-config-list:
+    - fio: "Дмитрий Зинкин Крыса"
+      dateOfBirth: "1999-06-14"
+      age: 26
+      work: "STM Labs"
+    - fio: "Алексей Зинкин Александрович"
+      dateOfBirth: "2006-05-07"
+      age: 19
+      work: "STM Labs в будущем"
+    - fio: "Дмитрий Карпов Алексеевич"
+      dateOfBirth: "2004-06-23"
+      age: 21
+      work: "Трасса"
+
+    

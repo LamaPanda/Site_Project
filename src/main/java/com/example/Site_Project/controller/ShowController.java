@@ -1,6 +1,6 @@
 package com.example.Site_Project.controller;
 
-import com.example.Site_Project.model.PageContent;
+import com.example.Site_Project.model.MainPageContent;
 import com.example.Site_Project.model.StudentContent;
 import com.example.Site_Project.service.ProjectService;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -24,25 +24,25 @@ public class ShowController {
 
     @GetMapping("/")
     public String getPage(Model model){
-        var content = service.getMainContent();
-        model.addAttribute("author", service.getMainContent().getAuthor());
-        model.addAttribute("group", service.getMainContent().getGroup());
-        model.addAttribute("university", service.getMainContent().getUniversity());
-        model.addAttribute("description", service.getMainContent().getDescription());
+        var content = service.getMainPageContent();
+        model.addAttribute("author", service.getMainPageContent().getAuthor());
+        model.addAttribute("group", service.getMainPageContent().getGroup());
+        model.addAttribute("university", service.getMainPageContent().getUniversity());
+        model.addAttribute("description", service.getMainPageContent().getDescription());
         return "main";
     }
 
     @GetMapping("/updated")
     public String getUpdatedPage(Model model){
-        model.addAttribute("author", service.getMainContent().getAuthor());
-        model.addAttribute("group", service.getMainContent().getGroup());
-        model.addAttribute("university", service.getMainContent().getUniversity());
-        model.addAttribute("description", service.getMainContent().getDescription());
+        model.addAttribute("author", service.getMainPageContent().getAuthor());
+        model.addAttribute("group", service.getMainPageContent().getGroup());
+        model.addAttribute("university", service.getMainPageContent().getUniversity());
+        model.addAttribute("description", service.getMainPageContent().getDescription());
         return "update-page";
     }
 
     @PostMapping(path = "/form-update", consumes = {MediaType.APPLICATION_FORM_URLENCODED_VALUE})
-    public String updateFormContent(PageContent content) {
+    public String updateFormContent(MainPageContent content) {
         service.updateMainContent(content);
         return "redirect:/";
     }
