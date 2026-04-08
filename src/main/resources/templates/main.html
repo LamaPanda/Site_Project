@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="ru" xmlns:th="http://www.w3.org/1999/xhtml">
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Сайт ЛР№2 | Зинкин А.А.</title>
-    <!-- Подключение шрифта Inter для современного и чистого вида -->
+    <title>Сайт ЛР№2 | НГТУ</title>
+    <!-- Подключение шрифта Inter -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
@@ -17,14 +17,14 @@
     <!-- Заголовок страницы -->
     <h1>Сайт ЛР№2</h1>
 
-    <!-- Информация об авторе и группе в стильных карточках -->
+    <!-- Информация об авторе и группе -->
     <div class="info-grid">
         <!-- Автор -->
         <div class="info-item">
             <div class="info-icon">👤</div>
             <div class="info-content">
                 <span class="info-label">Автор</span>
-                <span th:text="${author}" class="info-value">${author}</span>
+                <span class="info-value">Зинкин А. А.</span>
             </div>
         </div>
 
@@ -33,32 +33,40 @@
             <div class="info-icon">📚</div>
             <div class="info-content">
                 <span class="info-label">Группа</span>
-                <span th:text="${group}"class="info-value">HREN</span>
+                <span class="info-value">21-ПОз</span>
             </div>
         </div>
 
-        <!-- Учебное учреждение (с улучшенным оформлением) -->
+        <!-- Учебное учреждение -->
         <div class="info-item">
             <div class="info-icon">🎓</div>
             <div class="info-content">
                 <span class="info-label">Университет</span>
-                <span  th:text="${university}" class="info-value university-value">default</span>
+                <span class="info-value university-value">НГТУ им Р. Е. Алексеева</span>
             </div>
         </div>
     </div>
 
-    <!-- Блок с описанием сайта (произвольный текст по заданию: "Допустим") -->
+    <!-- Блок с описанием сайта -->
     <div class="description-area">
         <div class="description-label">О проекте</div>
-        <div th:text="${description}" class="description-text">
-            <!-- Здесь как раз помещаем то, что "Допустим" — но по заданию нужно описание сайта. Вставим креативно: -->
+        <div class="description-text">
             <strong>Допустим,</strong> это современная визитка лабораторной работы №2.
             Минимализм, чистый код и свежий дизайн подчёркивают индивидуальность автора.
             Каждый элемент дышит воздухом и технологиями.
         </div>
     </div>
 
-    <!-- Нижняя плашка с дополнительным намёком на НГТУ -->
+    <!-- Кнопки действий с Thymeleaf -->
+    <div class="action-buttons">
+        <a href="#" class="btn btn-groups" th:href="@{/students-group}">
+            <span>📋</span>
+            <span>Перейти к списку групп</span>
+            <span class="btn-icon">→</span>
+        </a>
+    </div>
+
+    <!-- Нижняя плашка -->
     <div class="footer-note">
         <span>Нижний Новгород • 2025</span>
     </div>
