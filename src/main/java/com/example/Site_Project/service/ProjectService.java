@@ -38,35 +38,6 @@ public class ProjectService {
         for (StudentContent student : configGroupList) {
             addStudentContent(student);
         }
-//        for (var i = 0; i <= configGroupList.size(); i++) {
-//            studentsInfo.add(new StudentContent(
-//                    studentsGroupProperties.getFio(),
-//                    studentsGroupProperties.getDateOfBirth(),
-//                    studentsGroupProperties.getAge(),
-//                    studentsGroupProperties.getWork()));
-//        }
-        studentsInfo.addAll(
-                List.of(
-                        new StudentContent(
-                                "Зинкин Алексей Алексеевич",
-                                LocalDate.of(2006, 5, 7),
-                                19,
-                                "None"
-                        ),
-                        new StudentContent(
-                                "Зинкин Дмитрий Александрович",
-                                LocalDate.now(),
-                                26,
-                                "None"
-                        ),
-                        new StudentContent(
-                                "Карпов Дмитрий Алексеевич",
-                                LocalDate.now(),
-                                21,
-                                "None"
-                        )
-                )
-        );
     }
 
     /**
